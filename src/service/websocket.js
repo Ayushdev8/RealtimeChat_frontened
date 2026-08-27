@@ -12,7 +12,7 @@ export const connectWebSocket = (channelId, onMessage) => {
     }
 
     client = new Client({
-        brokerURL: "ws://localhost:8080/api/v2/ws",
+        brokerURL: "wss://realtimechat-backened.onrender.com/api/v2/ws",
 
         connectHeaders: {
         Authorization:`Bearer ${token}`

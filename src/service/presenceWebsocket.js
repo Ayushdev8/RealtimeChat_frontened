@@ -18,7 +18,7 @@ export const connectPresenceWebSocket = (onPresence) => {
     }
 
     presenceClient = new Client({
-        brokerURL: "ws://localhost:8080/api/v2/ws",
+        brokerURL: "wss://realtimechat-backened.onrender.com/api/v2/ws",
         connectHeaders: { Authorization: `Bearer ${token}` },
         reconnectDelay: 8000,
         heartbeatIncoming: 10000,

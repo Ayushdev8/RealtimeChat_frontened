@@ -2,7 +2,7 @@ import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 
 const api = axios.create({
-    baseURL: "http://localhost:8080/api/v2",
+    baseURL: "https://realtimechat-backened.onrender.com/api/v2",
     headers:{
         "Content-Type":"application/json"
     }
@@ -39,7 +39,7 @@ api.interceptors.response.use(
                 localStorage.getItem("refresh");
 
             const response = await axios.post(
-                "http://localhost:8080/api/v2/auth/refresh",
+                "https://realtimechat-backened.onrender.com/api/v2/auth/refresh",
                 {
                     refreshToken: refreshToken
                 }
