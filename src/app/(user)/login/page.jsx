@@ -41,7 +41,7 @@ export default function LoginPage(){
         
         
         console.log(res.data);
-        setSubmitting(false);
+        
         
         localStorage.setItem("access",res.data.accessToken);
         localStorage.setItem("refresh",res.data.refreshToken);
@@ -51,13 +51,16 @@ export default function LoginPage(){
         router.push("/dashboard");
         toast.success("Logged in succesfully")
         
-     }catch(err){
-      console.log(err.response.data);
-      setSubmitting(false);
-      setError(err.response.data.message);
-       
+     }catch (err) {
+        console.log("Login error:", err);
 
-     }finally{
+        const message =
+          err.response?.data?.message ||
+          err.response?.data?.error ||
+          "Login failed. Please check your credentials.";
+
+        setError(message);
+      }finally{
       setSubmitting(false);
       
      }

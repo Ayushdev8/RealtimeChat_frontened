@@ -158,11 +158,20 @@ const [profileMenuOpen, setProfileMenuOpen] = useState(false);
         <div className="border-t border-[#262B35]" />
           
         <button
-            onClick={logout}
-            className="w-full text-left px-4 py-3 text-sm text-red-400 hover:bg-red-500/10 transition-colors"
+          onClick={logout}
+          className="
+            w-full text-left px-4 py-3 text-sm text-red-400
+            rounded-md
+            hover:bg-red-500/10
+            active:bg-red-500/20
+            active:text-red-300
+            active:scale-[0.97]
+            transition-all duration-150 ease-out
+            cursor-pointer
+          "
         >
-            🚪 Sign out
-        </button>
+          Sign out
+      </button>
 
     </div>
 )}

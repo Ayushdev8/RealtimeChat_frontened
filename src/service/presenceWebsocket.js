@@ -4,6 +4,7 @@ let presenceClient = null;
 let currentWorkspaceSub = null;
 let currentWorkspaceId = null;
 let invitationHandler = null;
+let desiredWorkspaceId=null;
 
 export const connectPresenceWebSocket = (onPresence) => {
     if (presenceClient?.active) {
@@ -85,8 +86,7 @@ export const connectPresenceWebSocket = (onPresence) => {
 
 /** Call this whenever the active workspace changes (including the first time it's known). */
 export const enterWorkspace = (workspaceId) => {
-    if (!presenceClient?.active) {
-        // Not connected yet — remember it, onConnect will call this once ready
+        if (!presenceClient?.connected) {
         currentWorkspaceId = workspaceId;
         return;
     }
@@ -108,7 +108,7 @@ export const enterWorkspace = (workspaceId) => {
             try {
                 const presence = JSON.parse(message.body);
                 console.log("Presence event:", presence);
-                presenceClient._onPresence?.(presence);
+                presenceClient?._onPresence?.(presence);
             } catch (error) {
                 console.error("Presence event error:", error);
             }

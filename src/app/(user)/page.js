@@ -41,7 +41,7 @@ export default function Home() {
       <header className="flex items-center justify-between px-6 sm:px-10 h-16 border-b border-[#262B35]">
         <div className="flex items-center gap-2">
           <span className="w-8 h-8 rounded-lg bg-[#D89B4A]/15 text-[#D89B4A] font-bold font-mono flex items-center justify-center text-sm">
-            W
+            R
           </span>
           <span className="text-lg font-bold tracking-tight">RealChat</span>
         </div>
