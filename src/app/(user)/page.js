@@ -50,33 +50,65 @@ export default function Home() {
           <a href="#features" className="hover:text-[#ECEAE4] transition-colors">Features</a>
           <a href="#how-it-works" className="hover:text-[#ECEAE4] transition-colors">How it works</a>
         </nav>
- 
-        {isAuthenticated ? 
-              <div className="flex items-center ">
-          <Link
-              href="/dashboard"
+                  
+            {isAuthenticated === null ? (
+                    // Authentication is still being checked
+                    <div className="flex items-center">
+                      <div className="h-5 w-5 rounded-full border-2 border-gray-700 border-t-[#D89B4A] animate-spin" />
+                    </div>
+                  ) : isAuthenticated ? (
+                    // Logged in
+                    <div className="flex items-center">
+                      <Link
+                        href="/dashboard"
+                        className="
+                          text-sm font-semibold
+                          rounded-lg
+                          bg-[#D89B4A]
+                          hover:bg-[#E5AA5C]
+                          active:scale-[0.97]
+                          text-[#12141A]
+                          px-4 py-2
+                          transition-all duration-150
+                        "
+                      >
+                        Dashboard
+                      </Link>
+                    </div>
+                  ) : (
+                    // Not logged in
+                    <div className="flex items-center gap-3">
+                      <Link
+                        href="/login"
+                        className="
+                          text-sm font-medium
+                          text-[#8991A0]
+                          hover:text-[#ECEAE4]
+                          active:scale-[0.97]
+                          transition-all duration-150
+                          px-2
+                        "
+                      >
+                        Log in
+                      </Link>
 
-            className="text-sm font-semibold rounded-lg bg-[#D89B4A] hover:bg-[#E5AA5C] text-[#12141A] focus:bg-green-500 px-4 py-2 transition-colors" >
-            dashboard</Link>
-
-        </div>
-          :
-            <div className="flex items-center gap-3">
-          <Link
-            href="/login"
-            className="text-sm font-medium text-[#8991A0] hover:text-[#ECEAE4] transition-colors px-2"
-          >
-            Log in
-          </Link>
-          <Link
-            href="/signup"
-            className="text-sm font-semibold rounded-lg bg-[#D89B4A] hover:bg-[#E5AA5C] text-[#12141A] focus:bg-green-500 px-4 py-2 transition-colors"
-          >
-            Get started
-          </Link>
-        </div>
-
-          }
+                      <Link
+                        href="/signup"
+                        className="
+                          text-sm font-semibold
+                          rounded-lg
+                          bg-[#D89B4A]
+                          hover:bg-[#E5AA5C]
+                          active:scale-[0.97]
+                          text-[#12141A]
+                          px-4 py-2
+                          transition-all duration-150
+                        "
+                      >
+                        Get started
+                      </Link>
+                    </div>
+                )}
       </header>
  
       {/* ---------------- Hero ---------------- */}

@@ -11,7 +11,7 @@ const AuthContext = createContext();
 export function AuthProvider({children}){
     const[user,setUser] = useState({});
     const router = useRouter();
-    const[isAuthenticated,setIsAuthenticated] = useState(false);
+    const[isAuthenticated,setIsAuthenticated] = useState(null);
     // this function is usefull to check user is already loged in or not 
     const handleAuth = async ()=>{
         const token = localStorage.getItem("access");

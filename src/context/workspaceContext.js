@@ -23,6 +23,7 @@ export function WorkspaceProvider({ children }) {
     const [members, setMembers] = useState([]);
 
     const [loading, setLoading] = useState(true);
+    const [loadingWorkspaceData, setLoadingWorkspaceData] = useState(false);
 
     const refreshWorkspaces = async () => {
         
@@ -78,7 +79,7 @@ export function WorkspaceProvider({ children }) {
     }, [currentWorkspace]);
 
     const loadWorkspace = async (workspaceId) => {
-        setLoading(true); 
+        setLoadingWorkspaceData(true); 
 
         try {
 
@@ -92,8 +93,7 @@ export function WorkspaceProvider({ children }) {
             toast.error(err.response.data.message);
         }
         finally {
-             setLoading(false);
-
+             setLoadingWorkspaceData(false);
         }
 
     };
@@ -299,6 +299,7 @@ useEffect(() => {
         setMembers,
         setPendingInvitations,
         pendingInvitations,
+        loadingWorkspaceData
 
     };
 

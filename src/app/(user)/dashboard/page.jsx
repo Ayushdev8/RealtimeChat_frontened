@@ -9,14 +9,14 @@ import { useWorkspace } from "@/context/workspaceContext";
 import { toast } from "react-toastify";
 import api from "@/service/api";
 import ChannelModal from "@/component/channelmodal";
-import InvitationsDropdown from "@/component/invitationDropdown";
+import { WorkspaceLoading } from "@/component/workspaceLoading";
 
 export default function DashboardCom() {
   
 
   
-  const { workspaces,loadWorkspace ,loading,currentWorkspace,members,channels,
-    setCurrentWorkspace,setMembers,onlineUsers,setPendingInvitations,pendingInvitations}  = useWorkspace();
+  const { workspaces ,loadingWorkspaceData,currentWorkspace,members,channels,
+    setCurrentWorkspace,onlineUsers,loading}  = useWorkspace();
 
   const [showAddMember, setShowAddMember] = useState(false);
   const [memberEmail, setMemberEmail] = useState("");
@@ -82,8 +82,12 @@ export default function DashboardCom() {
       {workspaces &&<SidebarCom workspaces={workspaces} currentWorkspace ={currentWorkspace} loading={loading} setCurrentWorkspace={setCurrentWorkspace}/>}
         
             {/* Channels + DMs */}
-        <div className="flex-1  px-6 py-2">
-          {/* {loading && <span>fetching channels and members.....</span>} */}
+        {loadingWorkspaceData ?
+          <WorkspaceLoading/>
+        
+        :
+             <div className="flex-1  px-6 py-2">
+          
           {/* Channels dropdown */}
           <div className="py-2">
             <button
@@ -288,8 +292,10 @@ export default function DashboardCom() {
     </div>
 )}
 
-        <InvitationsDropdown />
-          </div>
+    
+ </div>
+ 
+ }
 
 
           
